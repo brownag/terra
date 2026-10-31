@@ -74,8 +74,8 @@ time(s)
 # with time zone
 time(s) <- as.POSIXlt(Sys.time(), "America/New_York") + 0:2
 time(s)
-#> [1] "2026-07-27 22:07:35 EDT" "2026-07-27 22:07:36 EDT"
-#> [3] "2026-07-27 22:07:37 EDT"
+#> [1] "2026-10-31 17:59:25 EDT" "2026-10-31 17:59:26 EDT"
+#> [3] "2026-10-31 17:59:27 EDT"
 timeInfo(s)
 #>   time    step             zone
 #> 1 TRUE seconds America/New_York
