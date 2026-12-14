@@ -1,6 +1,108 @@
 # Changelog
 
-## version 1.9-57
+## version 1.9-65
+
+### bug fixes
+
+- `distance` on lon/lat returned the distance to the meridian of a line
+  segment with no length due to a repeated vertex
+  [\#2243](https://github.com/rspatial/terra/issues/2243) by Mike Sumner
+- `toMemory` and `set.values` left source files open
+  [\#2248](https://github.com/rspatial/terra/issues/2248) by Eliot
+  McIntire
+- `NAflag<-` changed objects with the same reference
+  [\#2252](https://github.com/rspatial/terra/issues/2252) by Andrea
+  Manica
+- `project(..., by_util=TRUE)` ignored layer selection and reordering
+  [\#2258](https://github.com/rspatial/terra/issues/2258)
+  [\#2246](https://github.com/rspatial/terra/pull/2246) by Yucheng Du
+- `tapp` with a factor `index` could assign incorrect layer names when
+  the order of first occurrence differed from the factor levels
+  [\#2255](https://github.com/rspatial/terra/issues/2255) by René
+  Malenfant
+- `zonal(..., fun="sum", wide=TRUE)` replaced missing sums with 0 even
+  when `na.rm=FALSE`
+  [\#2256](https://github.com/rspatial/terra/issues/2256) by René
+  Malenfant
+- `tapp` and other functions ignored argument “trim” when using `mean`
+  [\#2257](https://github.com/rspatial/terra/issues/2257) by René
+  Malenfant
+- `patches` could split patches that crossed block boundaries and could
+  be very slow [\#2261](https://github.com/rspatial/terra/issues/2261)
+  by Nikhil Kaza
+- `click<SpatVector>` with “xy=TRUE” did not work
+  [\#2254](https://github.com/rspatial/terra/issues/2254) by Krzysztof
+  Dyba
+
+### enhancements
+
+- C++ raster I/O and GDAL handle cleanup now use RAII guards
+  (`SpatReadGuard` / `SpatWriteGuard`, plus `CSLGuard`,
+  `GDALDatasetGuard`, `OSRGuard`, and `CPLErrorHandlerGuard`) to avoid
+  not closing open connections. Failed or interrupted writes abort via
+  `writeAbort()`, which closes the dataset and removes the incomplete
+  output file
+- exact polygon extraction of raster values with a planar CRS now uses
+  `GEOSGridIntersectionFractions` when GEOS \>= 3.14 is available
+  [\#2247](https://github.com/rspatial/terra/issues/2247) by Edzer
+  Pebesma
+- `resample` now warns when the input and target have different
+  coordinate reference systems
+  [\#2196](https://github.com/rspatial/terra/issues/2196) by Márcia
+  Barbosa
+- faster date/time computations to speed up computations of dates very
+  far in the past
+  [\#2250](https://github.com/rspatial/terra/issues/2250) by Andrea
+  Manica
+
+## version 1.9-62
+
+### bug fixes
+
+- `extract` and `[` applied the scale and offset of the first layer to
+  every layer of a file-based SpatRaster
+  [\#2242](https://github.com/rspatial/terra/issues/2242) by Cássio
+  Moquedace
+- reading a NetCDF with the classic driver with GDAL 3.12.3 through
+  3.13.1 forced north-up files bottom-up when a GeoTransform attribute
+  is present. This flipped the values vertically and terra now corrects
+  this for these GDAL versions.
+- `spatSample<SpatVector>` could return fewer points than requested for
+  polygons whose bounding box is much larger than their area, such as
+  USA in lon/lat [\#2233](https://github.com/rspatial/terra/issues/2233)
+  by Tyler Smith.
+
+### enhancements
+
+- `plot(main=TRUE)` uses the layer or column name as the title for a
+  single layer or column
+  [\#2237](https://github.com/rspatial/terra/issues/2237) by Márcia
+  Barbosa
+- `divide<SpatRaster>` is much faster for larger values of `n`
+  [\#2239](https://github.com/rspatial/terra/issues/2239) by Márcia
+  Barbosa
+- `divide<SpatRaster>` gains argument `split`: `"values"` (the default)
+  balances cell-value sums, `"notNA"` the number of non-NA cells,
+  `"cells"` the number of cells
+  [\#2238](https://github.com/rspatial/terra/issues/2238) by Márcia
+  Barbosa
+- more efficient VRT reading
+  [\#2224](https://github.com/rspatial/terra/pull/2224) by Mike Sumner
+- `writeCDF` writes factor levels as CF flag attributes, and reading the
+  file restores the categories
+  [\#2228](https://github.com/rspatial/terra/issues/2228) by Kodi Arfer
+- `centroids<SpatVector>` gains argument “geoms=TRUE” and
+  `centroids<SpatRaster>` gains argument “na.rm=TRUE”. Both gain
+  “lonlat=FALSE” and “data.frame=FALSE” (the latter changes the default
+  for SpatRaster to align it with the SpatVector method)
+  [\#2234](https://github.com/rspatial/terra/issues/2234) by Márcia
+  Barbosa
+
+## version 1.9-60
+
+CRAN release: 2026-11-20
+
+Released 2026-11-19
 
 ### bug fixes
 
@@ -27,8 +129,15 @@
 - `init` with a function failed on a multi-source SpatRaster
   (`the condition has length > 1` in `writeStop`) after the `mask`
   argument was added
-- `aggregate<SpatVector>` by more than one variable failed with when a
+- `aggregate<SpatVector>` by more than one variable failed when a
   grouping field had `NA`
+- scatterplot of two rasters did not work when supplying xlim/ylim
+  arguments [\#2230](https://github.com/rspatial/terra/issues/2230) by
+  Agustín Lobo
+- a rescaled spatstat image was not imported correctly, it applied the
+  scale factor to the values
+  [\#2236](https://github.com/rspatial/terra/issues/2236) by Manny
+  Gimond
 
 ### enhancements
 
@@ -50,7 +159,7 @@
 - `scale<SpatRaster>` attaches attributes `"scaled:center"` and
   `"scaled:scale"` as in
   [`base::scale`](https://rdrr.io/r/base/scale.html)
-- removed spurious “missing geotransform” warning for some file when
+- removed spurious “missing geotransform” warning for some files when
   using `rast(..., md=TRUE)`
   [\#2208](https://github.com/rspatial/terra/issues/2208) by Kodi Arfer
 - `shift` gains argument `to` to center an object on a point or on the
@@ -75,6 +184,8 @@
 - `hull` gains argument `percent` to use only the features closest to
   the centroid [\#2217](https://github.com/rspatial/terra/issues/2217)
   by Márcia Barbosa
+- Fixed parenthesis in multidimensional raster print of dimensions
+  [\#2226](https://github.com/rspatial/terra/pull/2226) by Sinkleberg
 
 ### new
 
@@ -116,7 +227,7 @@ Released 2026-09-08
   [\#2168](https://github.com/rspatial/terra/issues/2168) by Michael
   Chirico
 - GRIB files with 0 to 360 longitude are by default remapped to -180 to
-  180 by the classic GDAL GRIB driver. The multdimensional driver does
+  180 by the classic GDAL GRIB driver. The multidimensional driver does
   not do that. This created a mismatched longitude extent (taken from
   the classic driver) when opening such a file with the multidim
   interface [\#2178](https://github.com/rspatial/terra/issues/2178) by
@@ -188,7 +299,7 @@ Released 2026-08-21
   Göktuğ Öztürk
 - improved multidim handling of GRIB files
   [\#2160](https://github.com/rspatial/terra/issues/2160) by Kodi Arfer.
-- improved mutlidim handling of HDF-EOS files
+- improved multidim handling of HDF-EOS files
   [\#2163](https://github.com/rspatial/terra/issues/2163) by Monika Anna
   Tomaszewska and Kodi Arfer
   [\#2162](https://github.com/rspatial/terra/issues/2162)
@@ -224,7 +335,7 @@ Released 2026-08-21
 - argument `adj` in `add_mtext` now better aligns text along the margins
   [\#2158](https://github.com/rspatial/terra/pull/2158) by Mehmet Göktuğ
   Öztürk
-- `spatSample(method="startified")` now returns categorical values, not
+- `spatSample(method="stratified")` now returns categorical values, not
   their integer representation
   [\#2159](https://github.com/rspatial/terra/issues/2159) by Krzysztof
   Dyba
@@ -239,9 +350,9 @@ Released 2026-08-21
   location on another geometry
 - `snapTo` method to move points to the nearest location on lines or
   polygons
-- `flowDir` method to compute path-based nondisperive flow direction by
+- `flowDir` method to compute path-based nondispersive flow direction by
   Emanuele Cordano
-- `pittfiller` method by Emanuele Cordano
+- `pitfiller` method by Emanuele Cordano
 - `as.arrows` to show direction arrows on a raster by Emanuele Cordano
 
 ## version 1.9-34
@@ -343,7 +454,7 @@ Released 2026-05-04
   [\#1599](https://github.com/rspatial/terra/issues/1599) by Hu shiyu
 - `spatSample<SpatRaster>(method="stratified")` could cause an out of
   bounds error [\#1858](https://github.com/rspatial/terra/issues/1858)
-  by Felipe)
+  by Felipe
 - `vrt` on OSX had trouble with options
   [\#1410](https://github.com/rspatial/terra/issues/1410) by Andrea
   Manica. And occasionally on Windows
@@ -2629,7 +2740,7 @@ Released 2022-01-13
   Krzysztof Dyba
 - `vect<matrix>` and `vect<data.frame>` are now much faster. \[#413\] by
   BastienFR  
-- `extract` with points provided as a matrix or cell numbers is not much
+- `extract` with points provided as a matrix or cell numbers is now much
   faster. \[#341\]
 - `focal` has a new argument `na.policy` that can be set to one of “all”
   (default), “only” or “omit”. argument `na.only` has been removed, as

@@ -441,7 +441,7 @@
   : Flow accumulation
 
 - [`flowDir(`*`<SpatRaster>`*`)`](https://rspatial.github.io/terra/reference/flowDir.md)
-  : Path-Based Nondisperive Flow Direction
+  : Path-Based Nondispersive Flow Direction
 
 - [`focal(`*`<SpatRaster>`*`)`](https://rspatial.github.io/terra/reference/focal.md)
   : Focal values
@@ -1051,8 +1051,12 @@
   [`subset(`*`<SpatVector>`*`)`](https://rspatial.github.io/terra/reference/subset.md)
   : Subset a SpatRaster or a SpatVector
 
-- [`` `$`( ``*`<SpatExtent>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
-  : Subset a SpatRaster or a SpatVector
+- [`` `$`( ``*`<SpatRaster>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
+  [`` `$`( ``*`<SpatRasterDataset>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
+  [`` `$`( ``*`<SpatVector>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
+  [`` `$`( ``*`<SpatVectorCollection>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
+  [`` `$`( ``*`<SpatExtent>`*`)`](https://rspatial.github.io/terra/reference/subset_dollar.md)
+  : Select a named component from a spatial object
 
 - [`` `[[`( ``*`<SpatRaster>`*`,`*`<numeric>`*`,`*`<missing>`*`)`](https://rspatial.github.io/terra/reference/subset_double.md)
   [`` `[[`( ``*`<SpatRasterDataset>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://rspatial.github.io/terra/reference/subset_double.md)
